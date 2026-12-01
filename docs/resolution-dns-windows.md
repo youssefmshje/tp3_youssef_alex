@@ -1,23 +1,23 @@
-# Résolution d'une perte d'accès Internet causée par une erreur DNS sous Windows
+# Régler une perte d'accès Internet due à une erreur DNS sous Windows
 
-## Symptômes observés
+## Symptômes du problème
 
-Le navigateur web affiche l'erreur `DNS_PROBE_FINISHED_NXDOMAIN` ou « Impossible de trouver l'adresse IP du serveur », alors que l'icône réseau dans la barre des tâches n'affiche aucun avertissement de déconnexion.
+Lorsque le client ouvre son navigateur web, il obtient l'erreur `DNS_PROBE_FINISHED_NXDOMAIN` ou le message « Impossible de trouver l'adresse IP du serveur ». Cependant, l'icône réseau en bas à droite montre quand même que l'ordinateur est connecté, mais aucun site web ni outil cloud ne charge.
 
-## Procédure de diagnostic
+## Comment vérifier d'où vient la panne
 
-1. **Ouvrir l'invite de commandes** : Appuyez sur `Win + R`, saisissez `cmd` et validez par **Entrée**.
-2. **Tester la connectivité IP brute** : Exécutez `ping 8.8.8.8`. Si les paquets reçoivent une réponse (0 % de perte), l'accès réseau physique et le routage fonctionnent.
-3. **Tester la résolution DNS** : Exécutez `ping google.com`. Si le message « La requête Ping n'a pas pu trouver l'hôte » apparaît, le dysfonctionnement provient uniquement de la résolution DNS.
-4. **Inspecter la configuration IP / DNS** : Exécutez `ipconfig /all` afin de vérifier si un serveur DNS statique invalide (ex. `192.168.1.250`) est configuré sur la carte réseau active.
+1. Appuyez sur `Win + R`, tapez `cmd` et appuyez sur **Entrée** pour ouvrir l'invite de commandes.
+2. Faites un test avec `ping 8.8.8.8`. Si les réponses reviennent avec 0 % de perte, cela veut dire que la connexion Internet fonctionne bien.
+3. Ensuite, essayez `ping google.com`. Si Windows affiche « La requête Ping n'a pas pu trouver l'hôte », c'est que le problème vient bien du DNS.
+4. Pour confirmer, lancez `ipconfig /all` afin de voir quel serveur DNS est configuré sur la carte réseau (dans notre cas, un faux DNS statique `192.168.1.250` était inscrit).
 
-## Étapes de résolution
+## Comment régler le problème
 
-1. **Ouvrir les connexions réseau** : Appuyez sur `Win + R`, tapez `ncpa.cpl` et cliquez sur **OK**.
-2. **Accéder aux propriétés IPv4** : Faites un clic droit sur la carte réseau active (ex. : *Ethernet*) > **Propriétés** > sélectionnez « Protocole Internet version 4 (TCP/IPv4) » > **Propriétés**.
-3. **Rétablir le DNS automatique** : Cochez « Obtenir les adresses des serveurs DNS automatiquement » (ou renseignez un serveur DNS valide tel que `1.1.1.1` ou `8.8.8.8`) puis cliquez sur **OK**.
-4. **Vider le cache DNS local** : Dans l'invite de commandes, exécutez :
+1. Appuyez sur `Win + R`, tapez `ncpa.cpl` et cliquez sur **OK** pour ouvrir les cartes réseau.
+2. Faites un clic droit sur la carte réseau active (*Ethernet*), cliquez sur **Propriétés**, choisissez « Protocole Internet version 4 (TCP/IPv4) » puis cliquez encore sur **Propriétés**.
+3. Cochez « Obtenir les adresses des serveurs DNS automatiquement » (ou mettez un DNS valide comme `1.1.1.1` ou `8.8.8.8`) et cliquez sur **OK**.
+4. Retournez dans l'invite de commandes et videz le cache DNS :
    ```cmd
    ipconfig /flushdns
    ```
-5. **Valider le rétablissement** : Relancez `ping google.com` pour confirmer la résolution de l'adresse IP et actualisez le navigateur web.
+5. Pour finir, refaites `ping google.com` pour voir si l'adresse IP est trouvée, puis rechargez une page dans le navigateur.

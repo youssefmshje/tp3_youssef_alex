@@ -1,23 +1,23 @@
-# Base de Connaissances — TP3 Soutien Technique Informatique
+# Base de Connaissances : TP3 Soutien Technique
 
-Portail de documentation technique réalisé dans le cadre du TP3 (Mise en Pratique du Soutien Technique, Documentation et Billetterie).
+Ce dépôt contient notre base de connaissances pour le TP3 en soutien technique informatique.
 
-- **Créateurs** : Youssef El Maazouzi et Alex Boyajian
-- **Outil de support à distance** : AnyDesk
-- **Système de billetterie** : GLPI
-- **Environnement cible** : Machine Virtuelle Windows 11 (VM-WIN11)
+* **Créateurs** : Youssef El Maazouzi et Alex Boyajian
+* **Support à distance** : AnyDesk
+* **Billetterie** : GLPI
+* **Système** : Machine Virtuelle Windows 11
 
-## Accès en ligne (GitHub Pages)
+## Liens du site en ligne (GitHub Pages)
 
-- **Accueil de la Base de Connaissances** : https://youssefmshje.github.io/tp3_youssef_alex/
-- **Guide d'utilisation d'AnyDesk — Espace Client** : https://youssefmshje.github.io/tp3_youssef_alex/guide-anydesk-client.html
-- **Guide d'utilisation d'AnyDesk — Espace Technicien** : https://youssefmshje.github.io/tp3_youssef_alex/guide-anydesk-technicien.html
-- **Résolution d'une erreur DNS sous Windows** : https://youssefmshje.github.io/tp3_youssef_alex/resolution-dns-windows.html
-- **Autoriser une application bloquée par le Pare-feu Windows** : https://youssefmshje.github.io/tp3_youssef_alex/resolution-parefeu-windows.html
+* **Accueil de la base de connaissances** : https://youssefmshje.github.io/tp3_youssef_alex/
+* **Guide d'utilisation d'AnyDesk (Client)** : https://youssefmshje.github.io/tp3_youssef_alex/guide-anydesk-client.html
+* **Guide d'utilisation d'AnyDesk (Technicien)** : https://youssefmshje.github.io/tp3_youssef_alex/guide-anydesk-technicien.html
+* **Régler une erreur DNS sous Windows** : https://youssefmshje.github.io/tp3_youssef_alex/resolution-dns-windows.html
+* **Débloquer une application dans le pare-feu Windows** : https://youssefmshje.github.io/tp3_youssef_alex/resolution-parefeu-windows.html
 
-## Articles (Format Markdown)
+## Articles en Markdown
 
-- [Guide d'utilisation d'AnyDesk — Espace Client](docs/guide-anydesk-client.md)
-- [Guide d'utilisation d'AnyDesk — Espace Technicien](docs/guide-anydesk-technicien.md)
-- [Résolution d'une perte d'accès Internet causée par une erreur DNS sous Windows](docs/resolution-dns-windows.md)
-- [Autoriser une application bloquée par le Pare-feu Windows](docs/resolution-parefeu-windows.md)
+* [Guide d'utilisation d'AnyDesk (Client)](docs/guide-anydesk-client.md)
+* [Guide d'utilisation d'AnyDesk (Technicien)](docs/guide-anydesk-technicien.md)
+* [Régler une perte d'accès Internet due à une erreur DNS sous Windows](docs/resolution-dns-windows.md)
+* [Débloquer une application bloquée par le pare-feu Windows](docs/resolution-parefeu-windows.md)

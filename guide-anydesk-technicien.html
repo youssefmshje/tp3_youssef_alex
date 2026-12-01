@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Guide d'utilisation d'AnyDesk — Espace Technicien</title>
+  <title>Guide d'utilisation d'AnyDesk (Technicien)</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header>
     <div class="nav-container">
       <a class="brand" href="index.html">
-        Soutien Technique — TP3
+        Soutien Technique TP3
       </a>
       <nav>
         <a href="index.html">Accueil</a>
@@ -24,75 +24,75 @@
 
   <main>
     <div class="breadcrumb">
-      <a href="index.html">Base de Connaissances</a> / Documentation AnyDesk — Espace Technicien
+      <a href="index.html">Base de Connaissances</a> / Guide AnyDesk (Technicien)
     </div>
 
     <article class="article">
       <div class="article-header">
-        <span class="card-tag tag-blue">Support à distance • Point de vue du Technicien</span>
-        <h1>Guide d'utilisation d'AnyDesk — Espace Technicien</h1>
+        <span class="card-tag tag-blue">Support à distance • Technicien</span>
+        <h1>Guide d'utilisation d'AnyDesk pour le technicien</h1>
         <div class="article-meta">
           <span>Outil : AnyDesk</span>
-          <span>Public : Techniciens N1 / N2</span>
+          <span>Public : Techniciens</span>
           <span>Système : Windows</span>
         </div>
       </div>
 
-      <h2>Présentation et prérequis</h2>
+      <h2>Présentation</h2>
       <p>
-        AnyDesk permet aux techniciens de soutien de niveau 1 et 2 d'établir des sessions de télémaintenance à faible latence sur les postes Windows des utilisateurs, d'élever leurs privilèges administrateur face au contrôle de compte utilisateur (UAC) et de transférer des utilitaires de diagnostic.
+        Du côté technicien, AnyDesk permet de se connecter rapidement sur les postes Windows des utilisateurs pour diagnostiquer les pannes. Il permet aussi d'utiliser les droits administrateur quand une fenêtre UAC apparaît et d'envoyer des fichiers utiles au dépannage.
       </p>
 
-      <h2>Installation et configuration du poste technicien</h2>
+      <h2>Installation et réglages sur le poste technicien</h2>
       <ol>
         <li>
-          <strong>Installation locale :</strong> Téléchargez le client Windows sur
+          Téléchargez AnyDesk pour Windows sur
           <a href="https://anydesk.com/fr" target="_blank" rel="noopener noreferrer">https://anydesk.com/fr</a>
-          et exécutez l'installateur avec les droits administrateur.
+          et lancez l'installation en tant qu'administrateur.
         </li>
         <li>
-          <strong>Activation du service système :</strong> Sélectionnez « Installer AnyDesk » afin d'enregistrer le service en arrière-plan, indispensable pour maintenir la liaison lors d'un redémarrage du poste client.
+          Choisissez l'option « Installer AnyDesk » pour que le service tourne en fond. C'est important si on doit redémarrer l'ordinateur du client et reprendre la session tout de suite après.
         </li>
         <li>
-          <strong>Durcissement de la sécurité :</strong> Dans <code>Menu (☰) &gt; Paramètres &gt; Sécurité</code>, activez « Ne jamais afficher les demandes de session entrantes » sur votre poste technicien afin d'empêcher toute prise en main non sollicitée.
+          Allez dans <code>Menu (☰) &gt; Paramètres &gt; Sécurité</code> et cochez « Ne jamais afficher les demandes de session entrantes » pour éviter que quelqu'un essaie de se connecter sur votre propre poste.
         </li>
         <li>
-          <strong>Profil d'autorisations :</strong> Configurez le profil par défaut pour activer le contrôle clavier/souris, la synchronisation du presse-papiers et l'affichage des informations système.
+          Vérifiez que les permissions de base sont bien activées, soit le contrôle clavier et souris, le copier coller et l'affichage des infos du système.
         </li>
       </ol>
 
-      <h2>Guide de connexion et élévation de privilèges</h2>
+      <h2>Se connecter au poste du client</h2>
       <ol>
         <li>
-          <strong>Récupération de l'ID :</strong> Consultez le billet d'incident dans GLPI pour relever l'identifiant AnyDesk fourni par l'utilisateur.
+          Ouvrez le billet dans GLPI pour récupérer le numéro AnyDesk que le client a envoyé.
         </li>
         <li>
-          <strong>Établissement de la liaison :</strong> Saisissez l'identifiant dans le champ « Autre poste » en haut de l'interface AnyDesk et appuyez sur <strong>Entrée</strong>.
+          Entrez ce numéro dans la barre « Autre poste » en haut d'AnyDesk et appuyez sur <strong>Entrée</strong>.
         </li>
         <li>
-          <strong>Validation client :</strong> Attendez l'acceptation manuelle de l'utilisateur (ou saisissez le mot de passe d'accès non surveillé s'il s'agit d'un serveur administré).
+          Attendez que l'utilisateur clique sur « Accepter » de son côté (ou entrez le mot de passe d'accès automatique s'il s'agit d'un serveur déjà configuré).
         </li>
         <li>
-          <strong>Gestion de l'UAC (Droits Administrateur) :</strong> Lorsqu'une fenêtre d'élévation Windows bloque l'affichage ou le contrôle, ouvrez le menu <code>Actions</code> (icône éclair) dans la barre d'outils supérieure, cliquez sur « Demander une élévation des privilèges » et authentifiez-vous avec un compte administrateur.
+          Si une fenêtre administrateur Windows (UAC) bloque l'écran, ouvrez le menu <code>Actions</code> (l'icône d'éclair en haut), cliquez sur « Demander une élévation des privilèges » et entrez un compte administrateur.
         </li>
       </ol>
 
-      <h2>Conseils d'utilisation et fonctionnalités avancées</h2>
+      <h2>Conseils utiles pendant une intervention</h2>
       <ul>
         <li>
-          <strong>Transfert de fichiers intégré :</strong> Utilisez l'onglet « Parcourir les fichiers » dans la barre supérieure pour déposer des scripts correctifs ou récupérer les journaux d'événements Windows sans perturber la session.
+          Vous pouvez utiliser l'onglet « Parcourir les fichiers » en haut de la fenêtre pour envoyer un outil ou récupérer des journaux Windows sans couper la session.
         </li>
         <li>
-          <strong>Redémarrage contrôlé :</strong> Privilégiez la commande <code>Actions &gt; Redémarrer l'ordinateur distant</code> plutôt que le menu Démarrer de Windows afin que AnyDesk rétablisse automatiquement la session après le redémarrage.
+          Si le poste doit redémarrer, passez par <code>Actions &gt; Redémarrer l'ordinateur distant</code> au lieu du menu Démarrer. Comme ça, AnyDesk se reconnecte automatiquement après le redémarrage.
         </li>
         <li>
-          <strong>Mode confidentialité :</strong> Activez <code>Actions &gt; Activer le mode confidentialité</code> lors de la saisie d'identifiants administrateur sensibles pour masquer l'affichage sur l'écran physique de l'utilisateur.
+          Si vous devez taper un mot de passe administrateur, activez <code>Actions &gt; Activer le mode confidentialité</code> pour cacher l'affichage sur l'écran du client.
         </li>
       </ul>
 
       <div class="callout">
-        <strong>Traçabilité GLPI obligatoire</strong>
-        Consignez systématiquement l'identifiant AnyDesk du poste, l'heure de début, les étapes de diagnostic et l'heure de fin d'intervention dans le suivi du billet GLPI.
+        <strong>Suivi dans GLPI</strong>
+        Pensez toujours à noter le numéro AnyDesk du poste, les tests faits et la solution finale directement dans le billet GLPI avant de le fermer.
       </div>
 
       <div class="article-nav">
@@ -103,7 +103,7 @@
   </main>
 
   <footer>
-    TP3 — Mise en Pratique du Soutien Technique et Documentation • Créateurs : Youssef El Maazouzi et Alex Boyajian
+    TP3 Soutien Technique et Documentation • Créateurs : Youssef El Maazouzi et Alex Boyajian
   </footer>
 </body>
 </html>

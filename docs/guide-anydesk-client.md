@@ -1,26 +1,26 @@
-# Guide d'utilisation d'AnyDesk — Espace Client
+# Guide d'utilisation d'AnyDesk pour le client
 
 ## Présentation
 
-AnyDesk est un logiciel de prise de contrôle à distance permettant à notre équipe de soutien technique d'intervenir rapidement et de manière sécurisée sur votre poste de travail afin de diagnostiquer et résoudre vos incidents informatiques.
+AnyDesk est un logiciel qui permet à un technicien de prendre le contrôle de votre ordinateur à distance. C'est avec cela qu'on peut regarder directement ce qui cause votre problème et le régler plus vite sans avoir besoin de se déplacer.
 
-## Instructions d'installation
+## Comment installer AnyDesk
 
-1. **Téléchargement** : Ouvrez votre navigateur web et accédez au portail officiel : https://anydesk.com/fr.
-2. **Récupération de l'exécutable** : Cliquez sur le bouton « Télécharger maintenant » pour obtenir le fichier `AnyDesk.exe`.
-3. **Lancement** : Ouvrez le fichier `AnyDesk.exe` depuis votre dossier *Téléchargements* (le logiciel fonctionne immédiatement en mode portable sans installation obligatoire).
-4. **Installation permanente (recommandée)** : Cliquez sur le lien « Installer AnyDesk sur cet ordinateur » affiché dans le bandeau supérieur de l'application, acceptez les conditions d'utilisation et validez l'installation.
+1. Ouvrez votre navigateur web et allez sur le site officiel : https://anydesk.com/fr.
+2. Cliquez sur le bouton « Télécharger maintenant » pour récupérer le fichier `AnyDesk.exe`.
+3. Ouvrez ensuite `AnyDesk.exe` dans votre dossier *Téléchargements*. Le programme fonctionne tout de suite sans installation obligatoire.
+4. Cependant, il est plus pratique de l'installer pour de bon. Pour cela, cliquez sur « Installer AnyDesk sur cet ordinateur » en haut de la fenêtre, acceptez les conditions et terminez l'installation.
 
-## Guide de connexion (Autoriser une intervention)
+## Comment se connecter avec le technicien
 
-1. **Ouvrir l'application** : Lancez AnyDesk depuis le menu Démarrer ou le raccourci sur votre bureau.
-2. **Repérer votre identifiant** : Dans l'encadré « Cet appareil » situé en haut à gauche, relevez le numéro d'adresse à 9 ou 10 chiffres (exemple : `123 456 789`).
-3. **Transmettre l'adresse** : Communiquez cet identifiant au technicien par téléphone, messagerie interne ou directement dans votre billet GLPI.
-4. **Valider la session** : Lorsque le technicien initie la connexion, une fenêtre de demande s'affiche à l'écran. Vérifiez l'identité du technicien et cliquez sur le bouton vert **« Accepter »**.
+1. Lancez AnyDesk depuis le menu Démarrer ou le raccourci sur votre bureau.
+2. Regardez dans la case « Cet appareil » en haut à gauche pour trouver votre numéro d'adresse à 9 ou 10 chiffres (par exemple `123 456 789`).
+3. Envoyez ce numéro au technicien par téléphone, par messagerie ou directement dans votre billet GLPI.
+4. Quand le technicien lance la connexion, une fenêtre va s'ouvrir sur votre écran. Vérifiez que c'est bien lui, puis cliquez sur le bouton vert **« Accepter »**.
 
-## Conseils d'utilisation et sécurité
+## Quelques conseils de sécurité
 
-- **Confidentialité préalable** : Fermez vos documents personnels, courriels privés ou gestionnaires de mots de passe avant d'accepter la prise en main.
-- **Contrôle des permissions** : Depuis la fenêtre d'acceptation, vous pouvez décocher certaines autorisations (accès au presse-papiers, transfert de fichiers ou contrôle du son) selon vos besoins.
-- **Priorité utilisateur** : Vous conservez le contrôle prioritaire de votre souris et de votre clavier à tout moment. Pour interrompre la session instantanément, cliquez sur **« Déconnecter »**.
-- **Vigilance anti-fraude** : Ne communiquez jamais votre adresse AnyDesk à un tiers qui vous contacterait spontanément sans que vous ayez ouvert de demande de support officielle.
+* Avant d'accepter la connexion, fermez vos fichiers personnels, vos courriels privés ou vos mots de passe ouverts à l'écran.
+* Dans la fenêtre qui apparaît avant la connexion, vous pouvez décocher certaines options comme le partage du son ou le transfert de fichiers si vous n'en avez pas besoin.
+* Vous gardez toujours le contrôle sur votre souris et votre clavier. Si vous voulez arrêter la session à tout moment, il suffit de cliquer sur **« Déconnecter »**.
+* Ne donnez jamais votre numéro AnyDesk à quelqu'un qui vous appelle sans que vous ayez demandé de l'aide dans GLPI.

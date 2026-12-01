@@ -1,18 +1,19 @@
-# Autoriser une application bloquée par le Pare-feu Windows
+# Débloquer une application bloquée par le pare-feu Windows
 
-## Symptômes observés
+## Symptômes du problème
 
-Une application spécifique affiche une erreur de connexion ou un délai dépassé (impossible de se connecter au serveur local ou de recevoir des données), alors que le navigateur web et les autres logiciels accèdent normalement au réseau.
+Une application précise n'arrive plus à se connecter au serveur local ni à recevoir de données et affiche une erreur de connexion ou un délai dépassé. Cependant, le navigateur web et les autres programmes continuent d'avoir accès à Internet normalement.
 
-## Procédure de diagnostic
+## Comment vérifier d'où vient le blocage
 
-1. **Vérifier la connectivité réseau de base** : Confirmez que la navigation web fonctionne normalement afin d'écarter une panne réseau globale.
-2. **Ouvrir le Pare-feu Windows Defender** : Appuyez sur `Win + R`, tapez `wf.msc` et validez par **Entrée**.
-3. **Inspecter les règles de trafic** : Vérifiez les *Règles de trafic entrant* et *Règles de trafic sortant* pour identifier une règle de blocage empêchant l'application de communiquer sur le réseau privé.
+1. Vérifiez d'abord que la connexion Internet de base fonctionne bien en ouvrant un site web sur le poste.
+2. Ouvrez le pare-feu Windows Defender avancé en appuyant sur `Win + R`, puis tapez `wf.msc` et appuyez sur **Entrée**.
+3. Regardez dans les *Règles de trafic entrant* et les *Règles de trafic sortant*. Dans notre cas, une règle bloquait l'application sur le réseau privé.
 
-## Étapes de résolution
+## Comment régler le problème
 
-1. **Ouvrir les paramètres du Pare-feu** : Appuyez sur la touche **Windows**, tapez « Autoriser une application via le Pare-feu Windows » et ouvrez le résultat.
-2. **Activer les permissions** : Cliquez sur le bouton **« Modifier les paramètres »** (icône bouclier administrateur) en haut à droite.
-3. **Autoriser l'application** : Repérez l'application dans la liste (ou cliquez sur « Autoriser une autre application... » pour sélectionner son fichier `.exe`) et cochez la case **« Privé »** (et **« Public »** si nécessaire). Supprimez également toute règle de blocage explicite dans `wf.msc` si elle existe.
-4. **Valider et tester** : Cliquez sur **OK** pour enregistrer, puis relancez l'application afin de confirmer que la connexion fonctionne.
+1. Appuyez sur la touche **Windows**, tapez « Autoriser une application via le Pare-feu Windows » et ouvrez la fenêtre.
+2. Cliquez sur le bouton **« Modifier les paramètres »** en haut à droite (avec l'icône de bouclier administrateur).
+3. Trouvez l'application dans la liste (sinon cliquez sur « Autoriser une autre application... » pour aller chercher son fichier `.exe`) et cochez les cases **« Privé »** et **« Public »** selon le besoin.
+4. Si une règle de blocage manuelle est toujours présente dans `wf.msc`, supprimez ou désactivez cette règle.
+5. Cliquez sur **OK** pour sauvegarder, puis relancez l'application afin de vérifier que la connexion passe bien.

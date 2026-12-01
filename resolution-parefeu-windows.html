@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Autoriser une application bloquée par le Pare-feu Windows</title>
+  <title>Débloquer une application bloquée par le pare-feu Windows</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header>
     <div class="nav-container">
       <a class="brand" href="index.html">
-        Soutien Technique — TP3
+        Soutien Technique TP3
       </a>
       <nav>
         <a href="index.html">Accueil</a>
@@ -24,61 +24,61 @@
 
   <main>
     <div class="breadcrumb">
-      <a href="index.html">Base de Connaissances</a> / Résolution d'un blocage Pare-feu Windows
+      <a href="index.html">Base de Connaissances</a> / Pare-feu Windows
     </div>
 
     <article class="article">
       <div class="article-header">
-        <span class="card-tag tag-teal">Sécurité / Pare-feu Windows • Windows 11</span>
-        <h1>Autoriser une application bloquée par le Pare-feu Windows</h1>
+        <span class="card-tag tag-teal">Sécurité • Windows 11</span>
+        <h1>Débloquer une application bloquée par le pare-feu Windows</h1>
         <div class="article-meta">
-          <span>Catégorie : Sécurité / Pare-feu Windows</span>
-          <span>Poste cible : VM-WIN11-02</span>
+          <span>Catégorie : Sécurité et pare-feu Windows</span>
+          <span>Poste : VM Windows 11 (poste 2)</span>
           <span>Billetterie : GLPI</span>
         </div>
       </div>
 
-      <h2>Symptômes observés</h2>
+      <h2>Symptômes du problème</h2>
       <p>
-        Une application spécifique affiche une erreur de connexion ou un délai dépassé (impossible de se connecter au serveur local ou de recevoir des données), alors que le navigateur web et les autres logiciels accèdent normalement au réseau.
+        Une application précise n'arrive plus à se connecter au serveur local ni à recevoir de données et affiche une erreur de connexion ou un délai dépassé. Cependant, le navigateur web et les autres programmes continuent d'avoir accès à Internet normalement.
       </p>
 
-      <h2>Procédure de diagnostic</h2>
+      <h2>Comment vérifier d'où vient le blocage</h2>
       <ol>
         <li>
-          <strong>Vérifier la connectivité réseau de base :</strong> Confirmez que la navigation web fonctionne normalement sur le poste afin d'écarter une panne réseau globale.
+          Vérifiez d'abord que la connexion Internet de base fonctionne bien en ouvrant un site web sur le poste.
         </li>
         <li>
-          <strong>Ouvrir le Pare-feu Windows Defender avec fonctions avancées :</strong> Appuyez sur <code>Win + R</code>, saisissez la commande suivante et validez par <strong>Entrée</strong>.
+          Ouvrez le pare-feu Windows Defender avancé en appuyant sur <code>Win + R</code>, puis en tapant cette commande :
           <pre><code>wf.msc</code></pre>
         </li>
         <li>
-          <strong>Inspecter les règles de trafic :</strong> Parcourez les sections <em>Règles de trafic entrant</em> et <em>Règles de trafic sortant</em> afin de repérer une règle de blocage empêchant l'application de communiquer sur le réseau privé ou public.
+          Regardez dans les <em>Règles de trafic entrant</em> et les <em>Règles de trafic sortant</em>. Dans notre cas, une règle bloquait l'application sur le réseau privé.
         </li>
       </ol>
 
-      <h2>Étapes de résolution</h2>
+      <h2>Comment régler le problème</h2>
       <ol>
         <li>
-          <strong>Ouvrir les paramètres du Pare-feu :</strong> Appuyez sur la touche <strong>Windows</strong>, tapez « Autoriser une application via le Pare-feu Windows » et ouvrez le résultat.
+          Appuyez sur la touche <strong>Windows</strong>, tapez « Autoriser une application via le Pare-feu Windows » et ouvrez la fenêtre.
         </li>
         <li>
-          <strong>Activer les permissions administrateur :</strong> Cliquez sur le bouton <strong>« Modifier les paramètres »</strong> (icône bouclier administrateur) en haut à droite de la fenêtre.
+          Cliquez sur le bouton <strong>« Modifier les paramètres »</strong> en haut à droite (avec l'icône de bouclier administrateur).
         </li>
         <li>
-          <strong>Autoriser l'application :</strong> Repérez l'application concernée dans la liste (ou cliquez sur « Autoriser une autre application... » pour sélectionner son fichier <code>.exe</code>) et cochez la case <strong>« Privé »</strong> (et <strong>« Public »</strong> si nécessaire).
+          Trouvez l'application dans la liste (sinon cliquez sur « Autoriser une autre application... » pour aller chercher son fichier <code>.exe</code>) et cochez les cases <strong>« Privé »</strong> et <strong>« Public »</strong> selon le besoin.
         </li>
         <li>
-          <strong>Supprimer une règle de blocage explicite (si présente) :</strong> Dans <code>wf.msc</code>, supprimez ou désactivez toute règle de blocage dédiée à l'application.
+          Si une règle de blocage manuelle est toujours présente dans <code>wf.msc</code>, supprimez ou désactivez cette règle.
         </li>
         <li>
-          <strong>Valider et tester :</strong> Cliquez sur <strong>OK</strong> pour enregistrer les modifications, puis relancez l'application afin de confirmer que la connexion fonctionne.
+          Cliquez sur <strong>OK</strong> pour sauvegarder, puis relancez l'application afin de vérifier que la connexion passe bien.
         </li>
       </ol>
 
       <div class="callout">
-        <strong>Validation finale</strong>
-        Une fois la connexion de l'application confirmée avec l'utilisateur, consignez la cause et les étapes de résolution dans le billet GLPI puis clôturez l'incident.
+        <strong>Vérification finale</strong>
+        Après avoir testé avec l'utilisateur que l'application se connecte bien (par exemple avec un retour <code>HTTP/1.1 200 OK</code>), notez les étapes et la cause dans GLPI puis fermez le billet.
       </div>
 
       <div class="article-nav">
@@ -89,7 +89,7 @@
   </main>
 
   <footer>
-    TP3 — Mise en Pratique du Soutien Technique et Documentation • Créateurs : Youssef El Maazouzi et Alex Boyajian
+    TP3 Soutien Technique et Documentation • Créateurs : Youssef El Maazouzi et Alex Boyajian
   </footer>
 </body>
 </html>

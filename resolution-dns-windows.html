@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Résolution d'une perte d'accès Internet causée par une erreur DNS sous Windows</title>
+  <title>Régler une perte d'accès Internet due à une erreur DNS</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header>
     <div class="nav-container">
       <a class="brand" href="index.html">
-        Soutien Technique — TP3
+        Soutien Technique TP3
       </a>
       <nav>
         <a href="index.html">Accueil</a>
@@ -24,67 +24,67 @@
 
   <main>
     <div class="breadcrumb">
-      <a href="index.html">Base de Connaissances</a> / Résolution d'incident DNS sous Windows
+      <a href="index.html">Base de Connaissances</a> / Résolution DNS sous Windows
     </div>
 
     <article class="article">
       <div class="article-header">
-        <span class="card-tag tag-teal">Dépannage Réseau • Windows 11</span>
-        <h1>Résolution d'une perte d'accès Internet causée par une erreur DNS sous Windows</h1>
+        <span class="card-tag tag-teal">Réseau • Windows 11</span>
+        <h1>Régler une perte d'accès Internet due à une erreur DNS sous Windows</h1>
         <div class="article-meta">
-          <span>Catégorie : Réseau / Connectivité Internet</span>
-          <span>Poste cible : VM-WIN11</span>
+          <span>Catégorie : Réseau et connectivité Internet</span>
+          <span>Poste : VM Windows 11</span>
           <span>Billetterie : GLPI</span>
         </div>
       </div>
 
-      <h2>Symptômes observés</h2>
+      <h2>Symptômes du problème</h2>
       <p>
-        Le navigateur web affiche l'erreur <code>DNS_PROBE_FINISHED_NXDOMAIN</code> ou « Impossible de trouver l'adresse IP du serveur », alors que l'icône réseau dans la barre des tâches n'affiche aucun avertissement de déconnexion. Les applications cloud sont inaccessibles.
+        Lorsque le client ouvre son navigateur web, il obtient l'erreur <code>DNS_PROBE_FINISHED_NXDOMAIN</code> ou le message « Impossible de trouver l'adresse IP du serveur ». Cependant, l'icône réseau en bas à droite montre quand même que l'ordinateur est connecté, mais aucun site web ni outil cloud ne charge.
       </p>
 
-      <h2>Procédure de diagnostic</h2>
+      <h2>Comment vérifier d'où vient la panne</h2>
       <ol>
         <li>
-          <strong>Ouvrir l'invite de commandes :</strong> Appuyez sur <code>Win + R</code>, saisissez <code>cmd</code> et validez par <strong>Entrée</strong>.
+          Appuyez sur <code>Win + R</code>, tapez <code>cmd</code> et appuyez sur <strong>Entrée</strong> pour ouvrir l'invite de commandes.
         </li>
         <li>
-          <strong>Tester la connectivité IP brute :</strong> Exécutez la commande suivante. Si les paquets reçoivent une réponse (0 % de perte), l'accès réseau physique et le routage fonctionnent correctement.
+          Faites un test avec une adresse IP directement. Si les réponses reviennent avec 0 % de perte, cela veut dire que la connexion Internet fonctionne bien.
           <pre><code>ping 8.8.8.8</code></pre>
         </li>
         <li>
-          <strong>Tester la résolution DNS :</strong> Exécutez la commande suivante. Si le message « La requête Ping n'a pas pu trouver l'hôte » apparaît, le dysfonctionnement provient uniquement de la résolution DNS.
+          Ensuite, essayez avec un nom de domaine. Si Windows affiche « La requête Ping n'a pas pu trouver l'hôte », c'est que le problème vient bien du DNS.
           <pre><code>ping google.com</code></pre>
         </li>
         <li>
-          <strong>Inspecter la configuration IP / DNS :</strong> Vérifiez les serveurs DNS assignés à la carte réseau active afin d'identifier un éventuel serveur DNS statique erroné (ex. <code>192.168.1.250</code>).
+          Pour confirmer, lancez la commande suivante afin de voir quel serveur DNS est configuré sur la carte réseau (dans notre cas, un faux DNS statique <code>192.168.1.250</code> était inscrit).
           <pre><code>ipconfig /all</code></pre>
         </li>
       </ol>
 
-      <h2>Étapes de résolution</h2>
+      <h2>Comment régler le problème</h2>
       <ol>
         <li>
-          <strong>Ouvrir les connexions réseau :</strong> Appuyez sur <code>Win + R</code>, tapez <code>ncpa.cpl</code> et cliquez sur <strong>OK</strong>.
+          Appuyez sur <code>Win + R</code>, tapez <code>ncpa.cpl</code> et cliquez sur <strong>OK</strong> pour ouvrir les cartes réseau.
         </li>
         <li>
-          <strong>Accéder aux propriétés IPv4 :</strong> Faites un clic droit sur la carte réseau active (ex. : <em>Ethernet</em>) &gt; <strong>Propriétés</strong> &gt; sélectionnez « Protocole Internet version 4 (TCP/IPv4) » &gt; <strong>Propriétés</strong>.
+          Faites un clic droit sur la carte réseau active (<em>Ethernet</em>), cliquez sur <strong>Propriétés</strong>, choisissez « Protocole Internet version 4 (TCP/IPv4) » puis cliquez encore sur <strong>Propriétés</strong>.
         </li>
         <li>
-          <strong>Rétablir le DNS automatique :</strong> Cochez « Obtenir les adresses des serveurs DNS automatiquement » (ou renseignez un serveur DNS valide tel que <code>1.1.1.1</code> ou <code>8.8.8.8</code>) puis cliquez sur <strong>OK</strong>.
+          Cochez « Obtenir les adresses des serveurs DNS automatiquement » (ou mettez un DNS valide comme <code>1.1.1.1</code> ou <code>8.8.8.8</code>) et cliquez sur <strong>OK</strong>.
         </li>
         <li>
-          <strong>Vider le cache DNS local :</strong> Dans l'invite de commandes, exécutez :
+          Retournez dans l'invite de commandes et videz le cache DNS avec cette commande :
           <pre><code>ipconfig /flushdns</code></pre>
         </li>
         <li>
-          <strong>Valider le rétablissement :</strong> Relancez <code>ping google.com</code> pour confirmer la résolution de l'adresse IP, puis actualisez le navigateur web.
+          Pour finir, refaites <code>ping google.com</code> pour voir si l'adresse IP est trouvée, puis rechargez une page dans le navigateur.
         </li>
       </ol>
 
       <div class="callout">
-        <strong>Validation finale</strong>
-        Une fois la navigation web et la commande <code>ping google.com</code> confirmées fonctionnelles, consignez la cause et la solution dans le billet GLPI puis clôturez l'incident.
+        <strong>Vérification finale</strong>
+        Une fois que <code>ping google.com</code> répond et que les sites ouvrent dans Chrome, ajoutez la solution dans le billet GLPI et fermez le ticket.
       </div>
 
       <div class="article-nav">
@@ -95,7 +95,7 @@
   </main>
 
   <footer>
-    TP3 — Mise en Pratique du Soutien Technique et Documentation • Créateurs : Youssef El Maazouzi et Alex Boyajian
+    TP3 Soutien Technique et Documentation • Créateurs : Youssef El Maazouzi et Alex Boyajian
   </footer>
 </body>
 </html>
