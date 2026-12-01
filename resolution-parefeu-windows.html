@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autoriser une application bloquée par le Pare-feu Windows</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">KB</span>
+        Soutien Technique — TP3
+      </a>
+      <nav>
+        <a href="index.html">Accueil</a>
+        <a href="guide-anydesk-client.html">AnyDesk Client</a>
+        <a href="guide-anydesk-technicien.html">AnyDesk Technicien</a>
+        <a href="resolution-dns-windows.html">Résolution DNS</a>
+        <a href="resolution-parefeu-windows.html" class="active">Pare-feu Windows</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb">
+      <a href="index.html">Base de Connaissances</a> / Résolution d'un blocage Pare-feu Windows
+    </div>
+
+    <article class="article">
+      <div class="article-header">
+        <span class="card-tag tag-teal">Sécurité / Pare-feu Windows • Windows 11</span>
+        <h1>Autoriser une application bloquée par le Pare-feu Windows</h1>
+        <div class="article-meta">
+          <span>Catégorie : Sécurité / Pare-feu Windows</span>
+          <span>Poste cible : VM-WIN11-02</span>
+          <span>Billetterie : GLPI</span>
+        </div>
+      </div>
+
+      <h2>Symptômes observés</h2>
+      <p>
+        Une application spécifique affiche une erreur de connexion ou un délai dépassé (impossible de se connecter au serveur local ou de recevoir des données), alors que le navigateur web et les autres logiciels accèdent normalement au réseau.
+      </p>
+
+      <h2>Procédure de diagnostic</h2>
+      <ol>
+        <li>
+          <strong>Vérifier la connectivité réseau de base :</strong> Confirmez que la navigation web fonctionne normalement sur le poste afin d'écarter une panne réseau globale.
+        </li>
+        <li>
+          <strong>Ouvrir le Pare-feu Windows Defender avec fonctions avancées :</strong> Appuyez sur <code>Win + R</code>, saisissez la commande suivante et validez par <strong>Entrée</strong>.
+          <pre><code>wf.msc</code></pre>
+        </li>
+        <li>
+          <strong>Inspecter les règles de trafic :</strong> Parcourez les sections <em>Règles de trafic entrant</em> et <em>Règles de trafic sortant</em> afin de repérer une règle de blocage empêchant l'application de communiquer sur le réseau privé ou public.
+        </li>
+      </ol>
+
+      <h2>Étapes de résolution</h2>
+      <ol>
+        <li>
+          <strong>Ouvrir les paramètres du Pare-feu :</strong> Appuyez sur la touche <strong>Windows</strong>, tapez « Autoriser une application via le Pare-feu Windows » et ouvrez le résultat.
+        </li>
+        <li>
+          <strong>Activer les permissions administrateur :</strong> Cliquez sur le bouton <strong>« Modifier les paramètres »</strong> (icône bouclier administrateur) en haut à droite de la fenêtre.
+        </li>
+        <li>
+          <strong>Autoriser l'application :</strong> Repérez l'application concernée dans la liste (ou cliquez sur « Autoriser une autre application... » pour sélectionner son fichier <code>.exe</code>) et cochez la case <strong>« Privé »</strong> (et <strong>« Public »</strong> si nécessaire).
+        </li>
+        <li>
+          <strong>Supprimer une règle de blocage explicite (si présente) :</strong> Dans <code>wf.msc</code>, supprimez ou désactivez toute règle de blocage dédiée à l'application.
+        </li>
+        <li>
+          <strong>Valider et tester :</strong> Cliquez sur <strong>OK</strong> pour enregistrer les modifications, puis relancez l'application afin de confirmer que la connexion fonctionne.
+        </li>
+      </ol>
+
+      <div class="callout">
+        <strong>Validation finale</strong>
+        Une fois la connexion de l'application confirmée avec l'utilisateur, consignez la cause et les étapes de résolution dans le billet GLPI puis clôturez l'incident.
+      </div>
+
+      <div class="article-nav">
+        <a href="resolution-dns-windows.html">&larr; Résolution DNS Windows</a>
+        <a href="index.html">Retour à l'accueil &rarr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    TP3 — Mise en Pratique du Soutien Technique et Documentation • Créateurs : Youssef El Maazouzi et Alex Boyajian
+  </footer>
+</body>
+</html>
