@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Résolution d'une perte d'accès Internet causée par une erreur DNS sous Windows</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">KB</span>
+        Soutien Technique — TP3
+      </a>
+      <nav>
+        <a href="index.html">Accueil</a>
+        <a href="guide-anydesk-client.html">AnyDesk Client</a>
+        <a href="guide-anydesk-technicien.html">AnyDesk Technicien</a>
+        <a href="resolution-dns-windows.html" class="active">Résolution DNS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb">
+      <a href="index.html">Base de Connaissances</a> / Résolution d'incident DNS sous Windows
+    </div>
+
+    <article class="article">
+      <div class="article-header">
+        <span class="card-tag tag-teal">Dépannage Réseau • Windows 11</span>
+        <h1>Résolution d'une perte d'accès Internet causée par une erreur DNS sous Windows</h1>
+        <div class="article-meta">
+          <span>Catégorie : Réseau / Connectivité Internet</span>
+          <span>Poste cible : VM-WIN11</span>
+          <span>Billetterie : GLPI</span>
+        </div>
+      </div>
+
+      <h2>Symptômes observés</h2>
+      <p>
+        Le navigateur web affiche l'erreur <code>DNS_PROBE_FINISHED_NXDOMAIN</code> ou « Impossible de trouver l'adresse IP du serveur », alors que l'icône réseau dans la barre des tâches n'affiche aucun avertissement de déconnexion. Les applications cloud sont inaccessibles.
+      </p>
+
+      <h2>Procédure de diagnostic</h2>
+      <ol>
+        <li>
+          <strong>Ouvrir l'invite de commandes :</strong> Appuyez sur <code>Win + R</code>, saisissez <code>cmd</code> et validez par <strong>Entrée</strong>.
+        </li>
+        <li>
+          <strong>Tester la connectivité IP brute :</strong> Exécutez la commande suivante. Si les paquets reçoivent une réponse (0 % de perte), l'accès réseau physique et le routage fonctionnent correctement.
+          <pre><code>ping 8.8.8.8</code></pre>
+        </li>
+        <li>
+          <strong>Tester la résolution DNS :</strong> Exécutez la commande suivante. Si le message « La requête Ping n'a pas pu trouver l'hôte » apparaît, le dysfonctionnement provient uniquement de la résolution DNS.
+          <pre><code>ping google.com</code></pre>
+        </li>
+        <li>
+          <strong>Inspecter la configuration IP / DNS :</strong> Vérifiez les serveurs DNS assignés à la carte réseau active afin d'identifier un éventuel serveur DNS statique erroné (ex. <code>192.168.1.250</code>).
+          <pre><code>ipconfig /all</code></pre>
+        </li>
+      </ol>
+
+      <h2>Étapes de résolution</h2>
+      <ol>
+        <li>
+          <strong>Ouvrir les connexions réseau :</strong> Appuyez sur <code>Win + R</code>, tapez <code>ncpa.cpl</code> et cliquez sur <strong>OK</strong>.
+        </li>
+        <li>
+          <strong>Accéder aux propriétés IPv4 :</strong> Faites un clic droit sur la carte réseau active (ex. : <em>Ethernet</em>) &gt; <strong>Propriétés</strong> &gt; sélectionnez « Protocole Internet version 4 (TCP/IPv4) » &gt; <strong>Propriétés</strong>.
+        </li>
+        <li>
+          <strong>Rétablir le DNS automatique :</strong> Cochez « Obtenir les adresses des serveurs DNS automatiquement » (ou renseignez un serveur DNS valide tel que <code>1.1.1.1</code> ou <code>8.8.8.8</code>) puis cliquez sur <strong>OK</strong>.
+        </li>
+        <li>
+          <strong>Vider le cache DNS local :</strong> Dans l'invite de commandes, exécutez :
+          <pre><code>ipconfig /flushdns</code></pre>
+        </li>
+        <li>
+          <strong>Valider le rétablissement :</strong> Relancez <code>ping google.com</code> pour confirmer la résolution de l'adresse IP, puis actualisez le navigateur web.
+        </li>
+      </ol>
+
+      <div class="callout">
+        <strong>Validation finale</strong>
+        Une fois la navigation web et la commande <code>ping google.com</code> confirmées fonctionnelles, consignez la cause et la solution dans le billet GLPI puis clôturez l'incident.
+      </div>
+
+      <div class="article-nav">
+        <a href="guide-anydesk-technicien.html">&larr; Guide Technicien</a>
+        <a href="index.html">Retour à l'accueil &rarr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    TP3 — Mise en Pratique du Soutien Technique et Documentation • Youssef El Maazouzi
+  </footer>
+</body>
+</html>
